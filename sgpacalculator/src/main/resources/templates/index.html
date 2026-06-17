@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>SGPA Calculator</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            padding: 30px;
+        }
+
+        .container{
+            background: white;
+            width: 700px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align: center;
+            color: blue;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td{
+            border: 1px solid gray;
+            padding: 10px;
+            text-align: center;
+        }
+
+        input{
+            width: 70px;
+            padding: 5px;
+        }
+
+        button{
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background-color: darkblue;
+        }
+
+        .result{
+            margin-top: 30px;
+            background: #f2f2f2;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎓 Semester SGPA Calculator 🎓</h1>
+
+    <form action="/calculate" method="post">
+
+        <table>
+
+            <tr>
+                <th>Subject</th>
+                <th>Internal 1 (/20)</th>
+                <th>Internal 2 (/20)</th>
+                <th>End Sem (/60)</th>
+            </tr>
+
+            <tr>
+                <td>Theory of Computation</td>
+                <td><input type="number" name="toc1" th:value="${toc1}" required></td>
+                <td><input type="number" name="toc2" th:value="${toc2}" required></td>
+                <td><input type="number" name="toc3" th:value="${toc3}" required></td>
+            </tr>
+
+            <tr>
+                <td>Soft Computing</td>
+                <td><input type="number" name="sc1" th:value="${sc1}" required></td>
+                <td><input type="number" name="sc2" th:value="${sc2}" required></td>
+                <td><input type="number" name="sc3" th:value="${sc3}" required></td>
+            </tr>
+
+            <tr>
+                <td>Enterprise Computing Techniques</td>
+                <td><input type="number" name="ect1" th:value="${ect1}" required></td>
+                <td><input type="number" name="ect2" th:value="${ect2}" required></td>
+                <td><input type="number" name="ect3" th:value="${ect3}" required></td>
+            </tr>
+
+            <tr>
+                <td>Data Mining and Warehousing</td>
+                <td><input type="number" name="dmw1" th:value="${dmw1}" required></td>
+                <td><input type="number" name="dmw2" th:value="${dmw2}" required></td>
+                <td><input type="number" name="dmw3" th:value="${dmw3}" required></td>
+            </tr>
+
+            <tr>
+                <td>Mobile and Wireless Computing</td>
+                <td><input type="number" name="mwc1" th:value="${mwc1}" required></td>
+                <td><input type="number" name="mwc2" th:value="${mwc2}" required></td>
+                <td><input type="number" name="mwc3" th:value="${mwc3}" required></td>
+            </tr>
+
+        </table>
+
+        <center>
+            <button type="submit">Calculate SGPA</button>
+        </center>
+
+    </form>
+
+    <div class="result">
+
+        <h2>Results</h2>
+
+        <p th:text="'Theory of Computation Total: ' + ${tocTotal}"></p>
+
+        <p th:text="'Soft Computing Total: ' + ${scTotal}"></p>
+
+        <p th:text="'Enterprise Computing Techniques Total: ' + ${ectTotal}"></p>
+
+        <p th:text="'Data Mining and Warehousing Total: ' + ${dmwTotal}"></p>
+
+        <p th:text="'Mobile and Wireless Computing Total: ' + ${mwcTotal}"></p>
+
+        <hr>
+
+        <h2 th:text="'Grand Total: ' + ${grandTotal} + ' / 500'"></h2>
+
+        <h2 th:text="'Percentage: ' + ${percentage} + '%'"></h2>
+
+        <h2 th:text="'SGPA: ' + ${sgpa}"></h2>
+
+    </div>
+
+</div>
+
+</body>
+</html>
