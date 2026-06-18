@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Password Strength Checker</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container{
+            background: white;
+            width: 400px;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.3);
+            animation: fadeIn 1s;
+        }
+
+        h1{
+            color: #5a189a;
+        }
+
+        input{
+            width: 85%;
+            padding: 12px;
+            margin-top: 20px;
+            border-radius: 8px;
+            border: 1px solid gray;
+            font-size: 16px;
+        }
+
+        button{
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #5a189a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background-color: #3c096c;
+            transform: scale(1.05);
+        }
+
+        .result{
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .tips{
+            margin-top: 20px;
+            background: #f2f2f2;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to{
+                opacity: 1;
+                transform: translateY(0px);
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔐 Password Strength Checker 🔐</h1>
+
+    <form action="/check" method="post">
+
+        <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                th:value="${password}"
+                required>
+
+        <br>
+
+        <button type="submit">
+            Check Strength
+        </button>
+
+    </form>
+
+    <div class="result"
+         th:style="'color:' + ${color}"
+         th:text="${strength}">
+    </div>
+
+    <div class="tips">
+
+        <h3>Strong Password Tips:</h3>
+
+        <ul>
+            <li>Minimum 8 characters</li>
+            <li>Use uppercase letters</li>
+            <li>Include numbers</li>
+            <li>Add special characters</li>
+        </ul>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
